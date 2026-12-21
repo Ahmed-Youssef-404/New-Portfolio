@@ -5,6 +5,7 @@ export const skillCategories: SkillCategory[] = [
     title: 'Frontend',
     skills: [
       { name: 'React', icon: 'SiReact' },
+      { name: 'Next.js', icon: 'SiNextdotjs' },
       { name: 'TypeScript', icon: 'SiTypescript' },
       { name: 'JavaScript', icon: 'SiJavascript' },
       { name: 'HTML5', icon: 'SiHtml5' },
@@ -19,9 +20,12 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: 'Git', icon: 'SiGit' },
       { name: 'GitHub', icon: 'SiGithub' },
+      { name: 'Supabase', icon: 'SiSupabase' },
+      { name: 'Firebase', icon: 'SiFirebase' },
+      // { name: 'trello', icon: 'SiTrello' },
       { name: 'Vite', icon: 'SiVite' },
       { name: 'npm', icon: 'SiNpm' },
-      { name: 'Webpack', icon: 'SiWebpack' },
+      // { name: 'Webpack', icon: 'SiWebpack' },
       { name: 'Figma', icon: 'SiFigma' },
       { name: 'Postman', icon: 'SiPostman' },
       { name: 'Docker', icon: 'SiDocker' },
@@ -37,7 +41,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Component Architecture', icon: 'SiReact' },
       { name: 'Performance Optimization', icon: 'SiLighthouse' },
       { name: 'Responsive Design', icon: 'SiCss' },
-      { name: 'Accessibility', icon: 'SiW3C' },
+      // { name: 'scalability', icon: 'SiW3C' },
       { name: 'Testing', icon: 'SiJest' },
     ]
   }
@@ -55,12 +59,12 @@ export const techStack = {
   ],
   Frameworks: [
     { name: 'React', icon: 'SiReact' },
-    // { name: 'Next.js', icon: 'SiNextdotjs' },
+    { name: 'Next.js', icon: 'SiNextdotjs' },
     { name: 'Tailwind CSS', icon: 'SiTailwindcss' },
     { name: 'Bootstrap', icon: 'SiBootstrap' },
-    { name: 'Framer Motion', icon: 'SiFramer' },
     { name: 'React Query', icon: 'SiReactquery' },
-    { name: 'React Router', icon: 'SiReactrouter' },
+    // { name: 'Framer Motion', icon: 'SiFramer' },
+    // { name: 'React Router', icon: 'SiReactrouter' },
     // { name: 'Express', icon: 'SiExpress' },
   ],
   Tools: [

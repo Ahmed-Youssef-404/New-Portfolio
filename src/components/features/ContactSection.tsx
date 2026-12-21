@@ -163,7 +163,7 @@ export function ContactSection() {
                       <FormItem>
                         <FormLabel>Name</FormLabel>
                         <FormControl>
-                          <Input placeholder="John Doe" {...field} className="bg-background" />
+                          <Input placeholder="Your name" {...field} className="bg-background" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -176,7 +176,7 @@ export function ContactSection() {
                       <FormItem>
                         <FormLabel>Email</FormLabel>
                         <FormControl>
-                          <Input placeholder="john@example.com" type="email" {...field} className="bg-background" />
+                          <Input placeholder="me@example.com" type="email" {...field} className="bg-background" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>

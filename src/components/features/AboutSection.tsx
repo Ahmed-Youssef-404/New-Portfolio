@@ -46,7 +46,7 @@ export function AboutSection() {
                 Driven by continuous growth, I am currently expanding my skills into back-end engineering to transition into a well-rounded full-stack developer.
               </p>
             </div>
-            
+
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex items-start gap-3">
                 <MonitorPlay className="text-accent w-6 h-6 shrink-0 mt-1" />
@@ -76,10 +76,10 @@ export function AboutSection() {
               <StatCard label="Years Coding" value={2} />
             </div>
             <div className="col-span-2 sm:col-span-1 mt-0 sm:mt-12">
-              <StatCard label="Projects Built" value={4} />
+              <StatCard label="Projects Built" value={5} />
             </div>
             <div className="col-span-2">
-              <StatCard label="Github Repositories" value={+20} />
+              <StatCard label="Github Repositories" value={+32} />
             </div>
           </motion.div>
         </div>
