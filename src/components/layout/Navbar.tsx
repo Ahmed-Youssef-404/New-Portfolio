@@ -3,6 +3,7 @@ import { useTheme } from "next-themes"
 import { Moon, Sun } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useScrollSpy } from "@/hooks/useScrollSpy"
+import { useUIStore } from "@/store/useUIStore"
 
 const NAV_ITEMS = [
   { label: "Home", href: "#home" },
@@ -15,6 +16,7 @@ const NAV_ITEMS = [
 export function Navbar() {
   const { theme, setTheme } = useTheme()
   const [isScrolled, setIsScrolled] = useState(false)
+  const openContactModal = useUIStore((state) => state.openContactModal)
   const activeSection = useScrollSpy(
     NAV_ITEMS.map((item) => item.href.substring(1)), 100
   )
@@ -85,7 +87,7 @@ export function Navbar() {
             <span className="sr-only">Toggle theme</span>
           </Button>
 
-          <Button className="hidden sm:inline-flex rounded-full" onClick={(e: any) => scrollTo(e, "#contact")}>
+          <Button className="hidden sm:inline-flex rounded-full" onClick={openContactModal}>
             Hire Me
           </Button>
         </div>

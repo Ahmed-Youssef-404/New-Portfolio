@@ -1,10 +1,12 @@
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, FileText, Mail } from "lucide-react"
+import { useUIStore } from "@/store/useUIStore"
 
-const techs = ["Reac", "Next JS", "TypeScript", "JS", "ES6+", "CSS3", "Tailwind CSS"];
+const techs = ["React", "Next JS", "TypeScript", "JS", "ES6+", "CSS3", "Tailwind CSS"];
 
 export function HeroSection() {
+  const openContactModal = useUIStore((state) => state.openContactModal)
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
       {/* Background abstract elements */}
@@ -70,10 +72,7 @@ export function HeroSection() {
             variant="outline"
             size="lg"
             className="w-full sm:w-auto rounded-full"
-            onClick={() => {
-              // document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
-              window.location.href = "mailto:ahmed.youssef.5522.52@gmail.com";
-            }}
+            onClick={openContactModal}
           >
             <Mail className="mr-2 w-4 h-4" />
             Contact Me

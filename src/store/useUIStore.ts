@@ -9,6 +9,9 @@ interface UIState {
   activeProjectId: string | null;
   openProjectModal: (id: string) => void;
   closeProjectModal: () => void;
+  isContactModalOpen: boolean;
+  openContactModal: () => void;
+  closeContactModal: () => void;
 }
 
 export const useUIStore = create<UIState>((set) => ({
@@ -20,4 +23,7 @@ export const useUIStore = create<UIState>((set) => ({
   activeProjectId: null,
   openProjectModal: (id) => set({ isProjectModalOpen: true, activeProjectId: id }),
   closeProjectModal: () => set({ isProjectModalOpen: false, activeProjectId: null }),
+  isContactModalOpen: false,
+  openContactModal: () => set({ isContactModalOpen: true }),
+  closeContactModal: () => set({ isContactModalOpen: false }),
 }));

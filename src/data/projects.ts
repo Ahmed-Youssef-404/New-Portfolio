@@ -4,6 +4,21 @@ import { Project } from '../types';
 
 export const projects: Project[] = [
   {
+    id: 'nst-platform',
+    title: 'project title',
+    description: 'project description',
+    longDescription: 'long description',
+    tags: ['React', 'TypeScript', 'Zustand', 'Tailwind CSS', 'shadcn/ui', '....'],
+    category: 'Fullstack',
+
+    image: [
+      "/images/nstplatform/image (0).png",
+    ],
+
+    featured: false,
+    private: false,
+  },
+  {
     id: 'medical-consultation-platform',
     // title: 'AI Medical Consultation Platform',
     title: 'Health Bridge, AI Medical Consultation Platform',

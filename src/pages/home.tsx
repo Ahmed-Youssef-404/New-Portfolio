@@ -7,6 +7,7 @@ import { ProjectsSection } from "@/components/features/ProjectsSection"
 import { ExperienceSection } from "@/components/features/ExperienceSection"
 import { TechStackSection } from "@/components/features/TechStackSection"
 import { ContactSection } from "@/components/features/ContactSection"
+import { ContactModal } from "@/components/features/ContactModal"
 
 export function HomePage() {
   return (
@@ -22,6 +23,7 @@ export function HomePage() {
         <ContactSection />
       </main>
       <Footer />
+      <ContactModal />
     </div>
   )
 }
