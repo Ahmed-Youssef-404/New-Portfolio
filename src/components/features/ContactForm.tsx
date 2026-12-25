@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form"
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Send } from "lucide-react"
-import { useState } from "react"
+import { type KeyboardEvent, useMemo, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -21,9 +21,17 @@ interface ContactFormProps {
   onSuccess?: () => void
 }
 
+function isMacPlatform(): boolean {
+  if (typeof navigator === "undefined") return false
+  const nav = navigator as Navigator & { userAgentData?: { platform?: string } }
+  const platform = nav.userAgentData?.platform || navigator.platform || navigator.userAgent
+  return /mac/i.test(platform)
+}
+
 export function ContactForm({ onSuccess }: ContactFormProps) {
   const { toast } = useToast()
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const isMac = useMemo(() => isMacPlatform(), [])
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -63,9 +71,32 @@ export function ContactForm({ onSuccess }: ContactFormProps) {
     }
   }
 
+  const handleKeyDown = (event: KeyboardEvent<HTMLFormElement>) => {
+    if (
+      event.key !== "Enter" ||
+      !(event.ctrlKey || event.metaKey) ||
+      event.altKey ||
+      event.shiftKey ||
+      event.repeat ||
+      event.nativeEvent.isComposing
+    ) {
+      return
+    }
+
+    event.preventDefault()
+
+    if (isSubmitting) return
+
+    event.currentTarget.requestSubmit()
+  }
+
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        onKeyDown={handleKeyDown}
+        className="space-y-6"
+      >
         <div className="grid sm:grid-cols-2 gap-6">
           <FormField
             control={form.control}
@@ -127,21 +158,31 @@ export function ContactForm({ onSuccess }: ContactFormProps) {
           )}
         />
 
-        <Button type="submit" className="w-full rounded-full" size="lg" disabled={isSubmitting}>
-          {isSubmitting ? (
-            <span className="flex items-center">
-              <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-              </svg>
-              Sending...
-            </span>
-          ) : (
-            <span className="flex items-center">
-              Send Message <Send className="ml-2 w-4 h-4" />
-            </span>
-          )}
-        </Button>
+        <div className="space-y-2">
+          <Button type="submit" className="w-full rounded-full" size="lg" disabled={isSubmitting}>
+            {isSubmitting ? (
+              <span className="flex items-center">
+                <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Sending...
+              </span>
+            ) : (
+              <span className="flex items-center">
+                Send Message <Send className="ml-2 w-4 h-4" />
+              </span>
+            )}
+          </Button>
+          <p className="text-center text-xs text-muted-foreground">
+            {/* Tip: Press{" "} */}
+            <span dir="ltr" className="inline-block whitespace-nowrap">
+              <kbd className="font-sans font-medium">{isMac ? "⌘" : "Ctrl"}</kbd> +{" "}
+              <kbd className="font-sans font-medium">Enter</kbd>
+            </span>{" "}
+            to send
+          </p>
+        </div>
       </form>
     </Form>
   )
