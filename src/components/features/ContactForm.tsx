@@ -38,11 +38,19 @@ export function ContactForm({ onSuccess }: ContactFormProps) {
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       setIsSubmitting(true)
-      await sendMessage(values)
-      toast({
-        title: "Message sent successfully!",
-        description: "Thanks for reaching out. I'll get back to you soon.",
-      })
+      const result = await sendMessage(values)
+      if (result.telegramNotified) {
+        toast({
+          title: "Message sent successfully!",
+          description: "Thanks for reaching out. I'll get back to you soon.",
+        })
+      } else {
+        toast({
+          title: "Message sent successfully!",
+          description:
+            "Your message was saved — no need to resubmit. However, the instant Telegram notification could not be delivered.",
+        })
+      }
       form.reset()
       onSuccess?.()
     } catch (error) {
